@@ -2,26 +2,45 @@ const express = require('express');
 const mysql = require('mysql2');
 const cors = require('cors');
 const bodyParser = require('body-parser');
+const os = require('os');
 
 const app = express();
 app.use(cors());
 app.use(bodyParser.json({ limit: '1mb' }));
 app.use(express.static(__dirname));
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
     host: process.env.DB_HOST || 'localhost',
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'laimue_db'
+    database: process.env.DB_NAME || 'laimue_db',
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 50,
+    connectTimeout: 10000,
+    enableKeepAlive: true
 });
 
 let dbReady = false;
+let dbRetryDelay = 1000;
 
-db.connect((err) => {
-    if (err) {
-        console.error('เชื่อมต่อ MySQL ไม่สำเร็จ:', err);
-        return;
-    }
+function scheduleDatabaseRetry(error) {
+    dbReady = false;
+    console.error('เตรียมฐานข้อมูล MySQL ไม่สำเร็จ:', error);
+    const retryDelay = dbRetryDelay;
+    dbRetryDelay = Math.min(dbRetryDelay * 2, 30000);
+    const retryTimer = setTimeout(initializeDatabase, retryDelay);
+    if (typeof retryTimer.unref === 'function') retryTimer.unref();
+}
+
+function markDatabaseReady() {
+    const wasReady = dbReady;
+    dbReady = true;
+    dbRetryDelay = 1000;
+    if (!wasReady) console.log('เชื่อมต่อฐานข้อมูล MySQL และตรวจสอบตารางประวัติสำเร็จ!');
+}
+
+function initializeDatabase() {
     db.query(
         `CREATE TABLE IF NOT EXISTS translation_history (
             id INT NOT NULL AUTO_INCREMENT,
@@ -35,14 +54,31 @@ db.connect((err) => {
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
         (schemaError) => {
             if (schemaError) {
-                console.error('เตรียมตารางประวัติใน MySQL ไม่สำเร็จ:', schemaError);
+                scheduleDatabaseRetry(schemaError);
                 return;
             }
-            dbReady = true;
-            console.log('เชื่อมต่อฐานข้อมูล MySQL และตรวจสอบตารางประวัติสำเร็จ!');
+            db.query("SHOW COLUMNS FROM translation_history LIKE 'title'", (columnError, columns) => {
+                if (columnError) {
+                    scheduleDatabaseRetry(columnError);
+                    return;
+                }
+                if (columns.length) {
+                    markDatabaseReady();
+                    return;
+                }
+                db.query('ALTER TABLE translation_history ADD COLUMN title VARCHAR(100) NULL AFTER user_id', (alterError) => {
+                    if (alterError) {
+                        scheduleDatabaseRetry(alterError);
+                        return;
+                    }
+                    markDatabaseReady();
+                });
+            });
         }
     );
-});
+}
+
+initializeDatabase();
 
 function databaseUnavailable(res) {
     if (dbReady) return false;
@@ -58,8 +94,8 @@ function parseUserId(value) {
 app.post('/api/login', (req, res) => {
     if (databaseUnavailable(res)) return;
     const username = typeof req.body.username === 'string' ? req.body.username.trim() : '';
-    if (!username || username.length > 60) {
-        return res.status(400).json({ error: 'กรุณากรอกชื่อผู้ใช้ 1-60 ตัวอักษร' });
+    if (!/^[A-Za-z]{1,30}$/.test(username)) {
+        return res.status(400).json({ error: 'ชื่อผู้ใช้ต้องเป็นตัวอักษรภาษาอังกฤษ 1-30 ตัวอักษร' });
     }
 
     db.query('INSERT IGNORE INTO users (username) VALUES (?)', [username], (err) => {
@@ -93,7 +129,7 @@ app.post('/api/history', (req, res) => {
                 return res.status(500).json({ error: 'บันทึกประวัติลงฐานข้อมูลไม่สำเร็จ' });
             }
             db.query(
-                'SELECT id, recognized_text, created_at FROM translation_history WHERE id = ? AND user_id = ?',
+                'SELECT id, title, recognized_text, created_at FROM translation_history WHERE id = ? AND user_id = ?',
                 [result.insertId, userId],
                 (selectErr, rows) => {
                     if (selectErr) {
@@ -101,6 +137,39 @@ app.post('/api/history', (req, res) => {
                         return res.status(500).json({ error: 'บันทึกแล้วแต่ไม่สามารถอ่านประวัติกลับได้' });
                     }
                     res.status(201).json({ success: true, record: rows[0] });
+                }
+            );
+        }
+    );
+});
+
+app.patch('/api/history/:id', (req, res) => {
+    if (databaseUnavailable(res)) return;
+    const userId = parseUserId(req.body.user_id);
+    const recordId = parseUserId(req.params.id);
+    if (!userId || !recordId) return res.status(400).json({ error: 'ข้อมูลผู้ใช้หรือประวัติไม่ถูกต้อง' });
+    if (typeof req.body.title !== 'string') return res.status(400).json({ error: 'ต้องระบุชื่อประวัติ' });
+    const title = req.body.title.trim();
+    if (title.length > 100) return res.status(400).json({ error: 'ชื่อประวัติต้องไม่เกิน 100 ตัวอักษร' });
+
+    db.query(
+        'UPDATE translation_history SET title = ? WHERE id = ? AND user_id = ?',
+        [title || null, recordId, userId],
+        (updateErr) => {
+            if (updateErr) {
+                console.error('แก้ไขชื่อประวัติไม่สำเร็จ:', updateErr);
+                return res.status(500).json({ error: 'ไม่สามารถแก้ไขชื่อประวัติได้' });
+            }
+            db.query(
+                'SELECT id, title FROM translation_history WHERE id = ? AND user_id = ?',
+                [recordId, userId],
+                (selectErr, rows) => {
+                    if (selectErr) {
+                        console.error('ตรวจสอบชื่อประวัติหลังแก้ไขไม่สำเร็จ:', selectErr);
+                        return res.status(500).json({ error: 'บันทึกชื่อแล้วแต่ตรวจสอบกลับไม่ได้' });
+                    }
+                    if (!rows.length) return res.status(404).json({ error: 'ไม่พบประวัติของผู้ใช้นี้' });
+                    res.json({ success: true, record: rows[0] });
                 }
             );
         }
@@ -120,15 +189,17 @@ app.get('/api/history', (req, res) => {
         return res.status(400).json({ error: 'ช่วงหน้าประวัติไม่ถูกต้อง' });
     }
 
-    const where = queryText ? 'user_id = ? AND INSTR(recognized_text, ?) > 0' : 'user_id = ?';
-    const params = queryText ? [userId, queryText] : [userId];
+    const where = queryText
+        ? 'user_id = ? AND (INSTR(recognized_text, ?) > 0 OR INSTR(COALESCE(title, \'\'), ?) > 0)'
+        : 'user_id = ?';
+    const params = queryText ? [userId, queryText, queryText] : [userId];
     db.query(`SELECT COUNT(*) AS total FROM translation_history WHERE ${where}`, params, (countErr, countRows) => {
         if (countErr) {
             console.error('นับประวัติไม่สำเร็จ:', countErr);
             return res.status(500).json({ error: 'ค้นหาประวัติในฐานข้อมูลไม่สำเร็จ' });
         }
         db.query(
-            `SELECT id, recognized_text, created_at FROM translation_history WHERE ${where} ORDER BY id DESC LIMIT ? OFFSET ?`,
+            `SELECT id, title, recognized_text, created_at FROM translation_history WHERE ${where} ORDER BY id DESC LIMIT ? OFFSET ?`,
             [...params, limitValue, offsetValue],
             (err, rows) => {
                 if (err) {
@@ -156,6 +227,21 @@ app.delete('/api/history', (req, res) => {
 });
 
 const port = Number(process.env.PORT) || 3000;
-app.listen(port, () => {
+const host = process.env.HOST || '0.0.0.0';
+app.listen(port, host, () => {
     console.log(`Backend Server กำลังทำงานที่ http://localhost:${port}`);
+    if (host === '0.0.0.0' || host === '::') {
+        const interfaces = os.networkInterfaces();
+        const addresses = [];
+        for (const name of Object.keys(interfaces)) {
+            for (const address of interfaces[name] || []) {
+                if (!address.internal && (address.family === 'IPv4' || address.family === 4)) {
+                    addresses.push(address.address);
+                }
+            }
+        }
+        for (const address of new Set(addresses)) {
+            console.log(`เปิดจากอุปกรณ์อื่นในเครือข่ายเดียวกัน: http://${address}:${port}`);
+        }
+    }
 });

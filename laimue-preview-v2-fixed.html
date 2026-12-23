@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxhaW11ZSBpY29uIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZzEiIHgxPSIwIiB4Mj0iMSIgeTE9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Q4NzA0ZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNhODM5MWYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiByeD0iNTIiIGZpbGw9IiNmN2YyZTciLz4KICA8cGF0aCBkPSJNODIgMTg0Yy0xNCAwLTI2LTExLTI2LTI1Vjk2YzAtMTQgMTItMjUgMjYtMjVoNDBjMTUgMCAyNyAxMSAyNyAyNXY3bDMxLTMxYzEyLTEyIDMxLTEyIDQzIDAgMTIgMTIgMTIgMzEgMCA0M0wxOTAgMTM4djIxYzAgMTQtMTEgMjUtMjUgMjVIODJ6bTQ2LTMwYzEwIDAgMTgtOCAxOC0xOHYtMTVjMC0xMC04LTE4LTE4LTE4aC0xYy0xMCAwLTE4IDgtMTggMTh2MTVjMCAxMCA4IDE4IDE4IDE4aDF6bTM2LTUzIDIxLTIxYzQtNCAxMC00IDE0IDBzNCAxMCAwIDE0bC0yMSAyMS0xNC0xNHoiIGZpbGw9InVybCgjZzEpIi8+CiAgPHBhdGggZD0iTTkxIDE5MWg4MGMxMCAwIDE4IDggMTggMTh2OEg3M3YtOGMwLTEwIDgtMTggMTgtMTh6IiBmaWxsPSIjMjIzMDRhIiBvcGFjaXR5PSIwLjkiLz4KPC9zdmc+">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
       --paper:#F7F2E7;
@@ -25,71 +25,80 @@
       --line:#DCD3BE;
       --card:#FFFDF8;
       --ok:#2F6B4F;
+      --font-ui:'Noto Sans Thai','Leelawadee UI',Tahoma,sans-serif;
     }
     *{box-sizing:border-box;}
     html{-webkit-text-size-adjust:100%;}
     body{
       margin:0;
       background:var(--paper);
-      font-family:'Sarabun',sans-serif;
+      font-family:var(--font-ui);
+      font-size:16px;
       color:var(--ink);
-      line-height:1.6;
+      line-height:1.65;
       overflow-x:hidden;
       -webkit-tap-highlight-color:transparent;
     }
     .wrap{
-      max-width:880px;margin:0 auto;
-      padding:40px 20px 60px;
+      max-width:1000px;margin:0 auto;
+      padding:28px 24px 56px;
       padding-left:max(20px, env(safe-area-inset-left));
       padding-right:max(20px, env(safe-area-inset-right));
     }
-    header{margin-bottom:48px;}
-    .eyebrow{
-      font-size:13px;letter-spacing:.08em;color:var(--wax);
-      font-weight:600;margin-bottom:10px;text-transform:uppercase;
-    }
+    header{margin-bottom:28px;}
     h1{
-      font-family:'Noto Serif Thai',serif;
-      font-weight:700;
-      font-size:44px;
+      font-family:var(--font-ui);
+      font-weight:500;
+      font-size:38px;
       margin:0 0 10px;
       color:var(--ink);
       line-height:1.2;
-      letter-spacing:0.01em;
+      letter-spacing:-0.02em;
     }
-    .h1-rule{width:64px;height:2px;background:var(--wax);margin:0;}
+    .h1-rule{display:none;}
     .stage{
       background:var(--card);
       border:1px solid var(--line);
       border-radius:16px;
-      padding:32px;
+      padding:24px;
       position:relative;
-      box-shadow:0 1px 0 var(--line);
+      box-shadow:0 1px 3px rgba(34,48,74,0.06);
+      animation:fade-up .28s ease-out both;
     }
-    .stage::before{
-      content:"";
-      position:absolute;top:0;left:28px;right:28px;height:3px;
-      background:repeating-linear-gradient(90deg,var(--wax) 0 14px, transparent 14px 24px);
-      opacity:.35;
+    .stage::before{display:none;}
+    @keyframes fade-up{
+      from{opacity:0;transform:translateY(6px);}
+      to{opacity:1;transform:translateY(0);}
     }
-    .steps{display:flex;gap:8px;margin-bottom:20px;}
+    @keyframes button-pop{
+      0%{transform:translateY(0) scale(1);}
+      65%{transform:translateY(-7px) scale(1.05);}
+      100%{transform:translateY(-6px) scale(1.04);}
+    }
+    .steps{display:flex;gap:10px;margin-bottom:20px;}
     .step{
-      flex:1;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;
-      color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);
-      text-align:center;transition:all .2s;
+      flex:1;padding:9px 14px;border-radius:8px;font-size:14px;font-weight:500;
+      color:var(--ink-soft);background:var(--card);border:1px solid var(--line);
+      text-align:center;transition:background .2s, border-color .2s, color .2s, transform .2s;
     }
-    .step.active{background:var(--wax);color:#fff;border-color:var(--wax);}
-    .step.done{background:var(--ok);color:#fff;border-color:var(--ok);}
+    .step.active{background:var(--wax);border-color:var(--wax);color:#fff;}
+    .step.done{background:var(--ok);border-color:var(--ok);color:#fff;}
 
     .lang-switch-box{
       display:flex;
-      gap:10px;
-      margin-bottom:20px;
+      gap:4px;
+      width:fit-content;
+      max-width:100%;
+      margin:0 auto 16px;
+      padding:4px;
       justify-content:center;
+      flex-wrap:wrap;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:var(--card);
     }
     .lang-option{
-      flex:1;
-      max-width:260px;
+      flex:0 0 auto;
       cursor:pointer;
     }
     .lang-option input{
@@ -99,84 +108,129 @@
       display:flex;
       align-items:center;
       justify-content:center;
-      padding:10px 14px;
-      background:var(--paper);
-      border:1px solid var(--line);
-      border-radius:10px;
-      font-size:13.5px;
-      font-weight:600;
+      padding:8px 14px;
+      background:transparent;
+      border:1px solid transparent;
+      border-radius:7px;
+      font-size:15px;
+      font-weight:500;
       color:var(--ink-soft);
-      transition:all .2s ease;
-      box-shadow:0 2px 0 var(--line);
+      transition:background .15s ease, border-color .15s ease, color .15s ease, transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease;
+      box-shadow:0 3px 0 rgba(34,48,74,0.12),0 4px 6px rgba(34,48,74,0.06);
+    }
+    .lang-option:hover .lang-btn-card{
+      background:var(--paper);
+      transform:translateY(-3px) scale(1.03);
+      box-shadow:0 5px 0 rgba(34,48,74,0.12),0 7px 10px rgba(34,48,74,0.08);
+    }
+    .lang-option:active .lang-btn-card{
+      background:#FBF6EC;
+      transform:translateY(2px);
+      box-shadow:0 1px 0 rgba(34,48,74,0.1),inset 0 1px 2px rgba(34,48,74,0.08);
     }
     .lang-option input:checked + .lang-btn-card{
-      background:#fff;
+      background:var(--wax);
       border-color:var(--wax);
-      color:var(--wax);
-      box-shadow:0 3px 0 var(--wax), 0 4px 10px rgba(168,57,31,0.15);
-      transform:translateY(-1px);
+      color:#fff;
+      box-shadow:0 3px 0 rgba(122,42,22,0.55),0 4px 6px rgba(122,42,22,0.1);
+      transform:none;
+    }
+    .lang-option:active input:checked + .lang-btn-card{
+      background:#FBF6EC;
+      transform:translateY(2px);
+      box-shadow:0 1px 0 rgba(122,42,22,0.4),inset 0 1px 2px rgba(65,20,10,0.12);
     }
 
     .drop{
-      border:2px dashed var(--line);
+      border:1px dashed var(--line);
       border-radius:12px;
-      padding:40px 20px;
+      padding:34px 20px;
       text-align:center;
       cursor:pointer;
-      transition:border-color .2s, background .2s;
+      background:#fff;
+      transition:border-color .2s, background .2s, transform .18s ease, box-shadow .18s ease;
+      box-shadow:none;
     }
-    .drop:hover, .drop.drag{border-color:var(--wax); background:#FBF6EC;}
+    .drop:hover, .drop.drag{
+      border-color:var(--wax);background:#FBF6EC;
+      transform:translateY(-1px);
+      box-shadow:0 2px 7px rgba(34,48,74,0.08);
+    }
     .drop-icon{font-size:32px;margin-bottom:10px;color:var(--wax);}
-    .drop p{margin:0;font-size:15px;color:var(--ink-soft);}
-    .drop .hint{font-size:13px;color:#8A8577;margin-top:4px;}
+    .drop p{margin:0;font-size:16px;color:var(--ink-soft);}
+    .drop .hint{font-size:14px;color:#8A8577;margin-top:4px;}
     .btnrow{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;}
     button{
-      font-family:'Sarabun',sans-serif;font-weight:600;font-size:14px;
-      padding:11px 20px;border-radius:9px;border:1px solid var(--line);
+      font-family:var(--font-ui);font-weight:600;font-size:15px;
+      padding:10px 18px;border-radius:8px;border:1px solid var(--line);
       background:#fff;color:var(--ink);cursor:pointer;
-      box-shadow:0 3px 0 var(--line), 0 5px 10px rgba(34,48,74,0.10);
-      transform:translateY(0);
-      transition:transform .12s ease, box-shadow .12s ease, border-color .12s, color .12s, background .12s;
+      box-shadow:0 3px 0 rgba(34,48,74,0.16),0 4px 6px rgba(34,48,74,0.06);
+      transition:transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease, border-color .15s, color .15s, background .15s;
     }
-    button:hover{border-color:var(--wax);color:var(--wax);}
-    button:active{transform:translateY(3px);box-shadow:0 0 0 var(--line), 0 1px 3px rgba(34,48,74,0.10);}
-    button.primary{background:var(--wax);color:#fff;border-color:var(--wax-dark);box-shadow:0 3px 0 var(--wax-dark), 0 6px 14px rgba(168,57,31,0.30);}
-    button.primary:hover{background:var(--wax-dark);color:#fff;}
-    button.primary:active{transform:translateY(3px);box-shadow:0 0 0 var(--wax-dark), 0 2px 5px rgba(168,57,31,0.30);}
-    button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 3px 0 var(--line), 0 5px 10px rgba(34,48,74,0.10);}
+    button:hover:not(:disabled):not(:active):not(.toggle-eye-btn){
+      border-color:var(--line);color:var(--ink);background:var(--paper);
+      transform:translateY(-6px) scale(1.04);
+      box-shadow:0 5px 0 rgba(34,48,74,0.16),0 8px 12px rgba(34,48,74,0.1);
+      animation:button-pop .22s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    button:active:not(:disabled){
+      background:#FBF6EC;
+      transform:translateY(2px) scale(.99);
+      box-shadow:0 1px 0 rgba(34,48,74,0.12),inset 0 1px 2px rgba(34,48,74,0.1);
+    }
+    button.primary{
+      background:var(--wax);
+      color:#fff;border-color:var(--wax);
+      box-shadow:0 3px 0 rgba(122,42,22,0.65),0 4px 6px rgba(122,42,22,0.12);
+    }
+    button.primary:hover:not(:disabled){
+      background:var(--wax-dark);border-color:var(--wax-dark);color:#fff;
+      box-shadow:0 5px 0 rgba(122,42,22,0.65),0 8px 12px rgba(168,57,31,0.16);
+    }
+    button.primary:active:not(:disabled){
+      background:var(--wax-dark);
+      transform:translateY(2px) scale(.99);
+      box-shadow:0 1px 0 rgba(122,42,22,0.55),inset 0 1px 2px rgba(65,20,10,0.16);
+    }
+    button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+    button:focus-visible, .lang-option input:focus-visible + .lang-btn-card{outline:2px solid rgba(168,57,31,0.4);outline-offset:2px;}
     input[type=file]{display:none;}
     .preview{margin-top:20px;text-align:center;}
     .preview img{max-width:100%;max-height:320px;border-radius:10px;border:1px solid var(--line);}
     .progress-wrap{margin-top:18px;display:none;}
     .progress-wrap.show{display:block;}
-    .progress-label{font-size:13px;color:var(--ink-soft);margin-bottom:6px;display:flex;justify-content:space-between;}
+    .progress-label{font-size:14px;color:var(--ink-soft);margin-bottom:6px;display:flex;justify-content:space-between;}
     .progress-bar{height:6px;background:var(--paper);border-radius:4px;overflow:hidden;border:1px solid var(--line);}
     .progress-fill{height:100%;background:var(--wax);width:0%;transition:width .2s;}
     .result{margin-top:28px;display:none;}
-    .result.show{display:block;}
+    .result.show{display:block;animation:fade-up .24s ease-out both;}
     .panel{margin-bottom:18px;}
     .panel-label{
-      font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+      font-size:13px;font-weight:600;
       color:var(--ink-soft);margin-bottom:8px;display:flex;align-items:center;gap:8px;
     }
     .panel-label .flag{font-size:14px;}
     textarea{
-      width:100%;min-height:320px;padding:16px;border-radius:10px;
-      border:1px solid var(--line);font-family:'Sarabun',sans-serif;font-size:15px;
-      color:var(--ink);background:#fff;resize:vertical;line-height:1.7;
+      width:100%;min-height:280px;padding:16px;border-radius:12px;
+      border:1px solid var(--line);font-family:var(--font-ui);font-size:16px;
+      color:var(--ink);background:#fff;resize:vertical;line-height:1.75;
     }
+    .result-actions{
+      display:flex;align-items:center;justify-content:flex-end;gap:6px;
+      margin-left:auto;flex-wrap:wrap;
+    }
+    .result-word-count{font-size:13px;color:var(--ink-soft);white-space:nowrap;}
+    .result-actions .copy-btn{margin-left:0;}
     .correction-note{
-      display:none;margin-top:8px;font-size:12.5px;color:var(--ink-soft);
+      display:none;margin-top:8px;font-size:13px;color:var(--ink-soft);
       align-items:center;gap:6px;
     }
     .correction-note.show{display:flex;}
     .correction-note.fixed{color:var(--ok);}
     .correction-note .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;}
     .copy-btn{
-      margin-left:auto;font-size:12px;padding:5px 12px;border-radius:7px;
-      box-shadow:0 2px 0 var(--line), 0 3px 6px rgba(34,48,74,0.08);
+      margin-left:auto;font-size:13px;padding:5px 12px;border-radius:7px;
     }
-    .copy-btn:active{transform:translateY(2px);box-shadow:0 0 0 var(--line), 0 1px 2px rgba(34,48,74,0.08);}
     .copy-btn.copied{color:var(--ok);border-color:var(--ok);}
 
     /* Auth Overlay & New Features UI */
@@ -197,15 +251,10 @@
       max-width: 440px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 4px 20px rgba(34, 48, 74, 0.08);
+      box-shadow: 0 1px 3px rgba(60,64,67,0.12);
       position: relative;
     }
-    .auth-card::before {
-      content: "";
-      position: absolute; top: 0; left: 24px; right: 24px; height: 3px;
-      background: repeating-linear-gradient(90deg, var(--wax) 0 14px, transparent 14px 24px);
-      opacity: .35;
-    }
+    .auth-card::before{display:none;}
     .input-group {
       position: relative;
       margin: 16px 0 12px;
@@ -215,35 +264,45 @@
       padding: 12px 40px 12px 14px;
       border: 1px solid var(--line);
       border-radius: 9px;
-      font-family: 'Sarabun', sans-serif;
-      font-size: 14px;
+      font-family: var(--font-ui);
+      font-size: 16px;
       box-sizing: border-box;
       outline: none;
       transition: border-color 0.2s;
     }
     .auth-input:focus {
       border-color: var(--wax);
+      box-shadow:0 0 0 2px rgba(168,57,31,0.12);
     }
     .toggle-eye-btn {
       position: absolute;
       right: 10px;
       top: 50%;
       transform: translateY(-50%);
-      background: none;
-      border: none;
-      box-shadow: none;
+      width:32px;height:32px;padding:4px;
+      border:1px solid var(--line);border-radius:50%;
+      background:#fff;
+      box-shadow:0 3px 0 rgba(34,48,74,0.16),0 4px 6px rgba(34,48,74,0.06);
       cursor: pointer;
       font-size: 16px;
-      padding: 4px;
       color: var(--ink-soft);
+      transition:background .15s ease, border-color .15s ease, color .15s ease, transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease;
     }
     .toggle-eye-btn:hover {
       color: var(--wax);
-      background: none;
+      background:var(--paper);
+      border-color:var(--wax);
+      transform:translateY(calc(-50% - 4px)) scale(1.08);
+      box-shadow:0 4px 0 rgba(34,48,74,0.12),0 6px 8px rgba(34,48,74,0.1);
+    }
+    .toggle-eye-btn:active {
+      background:#FBF6EC;
+      transform:translateY(calc(-50% + 1px)) scale(.98);
+      box-shadow:0 1px 0 rgba(34,48,74,0.1),inset 0 1px 2px rgba(34,48,74,0.1);
     }
     .auth-error {
       color: var(--wax);
-      font-size: 13px;
+      font-size: 14px;
       margin-top: 8px;
       display: none;
     }
@@ -253,29 +312,29 @@
       justify-content: space-between;
       margin-bottom: 20px;
       padding-bottom: 12px;
-      border-bottom: 1px dashed var(--line);
+      border-bottom: 1px solid var(--line);
     }
     .key-badge {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--ink-soft);
       background: var(--paper);
       padding: 4px 10px;
-      border-radius: 6px;
+      border-radius: 18px;
       border: 1px solid var(--line);
     }
     .history-box {
       margin-top: 20px;
-      background: var(--paper);
+      background: #fff;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px 16px;
+      border-radius: 16px;
+      padding: 16px;
       text-align: left;
     }
     .history-title {
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--ink-soft);
-      text-transform: uppercase;
+      text-transform: none;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
@@ -284,7 +343,7 @@
     .history-list {
       max-height: 320px;
       overflow-y: auto;
-      font-size: 13px;
+      font-size: 14px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -301,51 +360,112 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       font: inherit;
+      font-size: 15px;
       color: var(--ink);
+    }
+    .history-search input:focus{
+      outline:0;border-color:var(--wax);box-shadow:0 0 0 2px rgba(168,57,31,0.12);
     }
     .history-search button, .history-pager button {
       padding: 7px 12px;
-      font-size: 12px;
+      font-size: 13px;
     }
     .history-status {
       min-height: 20px;
       margin: 6px 0;
       color: var(--ink-soft);
-      font-size: 12px;
+      font-size: 13px;
     }
     .history-item {
       background: #fff;
-      padding: 9px 10px;
-      border-radius: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
       border: 1px solid var(--line);
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, background 0.15s;
     }
     .history-item:hover {
-      border-color: var(--wax);
+      border-color:var(--wax);
     }
-    .history-item button {
+    .history-item button.history-preview {
       width: 100%;
-      padding: 0;
+      padding: 2px 0;
       border: 0;
+      border-radius: 0;
       background: transparent;
       box-shadow: none;
       color: var(--ink);
       text-align: left;
       display: -webkit-box;
       -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 1;
       overflow: hidden;
       overflow-wrap: anywhere;
       white-space: pre-wrap;
       font-weight: 400;
-      line-height: 1.5;
+      line-height: 1.6;
       cursor: pointer;
+      transition:transform .15s ease, color .15s ease, background .15s ease;
+    }
+    .history-item button.history-preview:hover {
+      color:var(--wax);
+    }
+    .history-item button.history-preview.has-title {
+      font-weight: 600;
+    }
+    .history-item button.history-preview:active {
+      background:#FBF6EC;
+      transform:translateY(1px);
+    }
+    .history-item button.history-preview.expanded {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+    .history-rename-editor {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .history-rename-editor[hidden] { display: none; }
+    .history-rename-editor input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font: inherit;
+    }
+    .history-rename-editor button {
+      width: auto;
+      margin-top: 0;
+      padding: 4px 10px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .history-item button.history-toggle {
+      width: auto;
+      margin-top: 0;
+      padding: 4px 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #000;
+    }
+    .history-actions{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap;}
+    .history-item button.history-copy{
+      width:auto;margin-top:0;padding:4px 10px;font-size:12px;line-height:1.5;color:#000;
+    }
+    .history-item button.history-rename{
+      width:auto;margin-top:0;padding:4px 10px;font-size:12px;line-height:1.5;color:#000;
     }
     .history-item button:hover { color: var(--wax); }
+    .history-item button.history-toggle:hover { color: #000; }
+    .history-item button.history-copy:hover { color: #000; }
+    .history-item button.history-rename:hover { color: #000; }
     .history-meta {
       margin-top: 5px;
       color: #8A8577;
-      font-size: 11px;
+      font-size: 12px;
     }
     .history-pager {
       display: flex;
@@ -354,46 +474,51 @@
       gap: 10px;
       margin-top: 12px;
     }
+    @media (max-width:600px){
+      .wrap{
+        padding:16px 14px 32px;
+        padding-left:max(14px, env(safe-area-inset-left));
+        padding-right:max(14px, env(safe-area-inset-right));
+      }
+      header{margin-bottom:20px;}
+      h1{font-size:clamp(30px, 8vw, 38px);}
+      .stage{padding:16px;}
+      .steps{gap:8px;margin-bottom:16px;}
+      .step{padding:8px 6px;font-size:13px;}
+      .lang-switch-box{width:100%;gap:2px;}
+      .lang-option{flex:1 1 0;min-width:0;}
+      .lang-btn-card{width:100%;padding:8px 6px;font-size:14px;white-space:normal;}
+      .drop{padding:26px 12px;}
+      .drop p{font-size:15px;}
+      .drop .hint{font-size:13px;}
+      .btnrow{gap:8px;}
+      .btnrow button{flex:1 1 140px;min-height:44px;}
+      .user-header-bar{align-items:flex-start;gap:8px;}
+      .key-badge{min-width:0;max-width:100%;overflow-wrap:anywhere;font-size:12px;}
+      .user-header-bar button{min-height:40px;}
+      .history-box{padding:12px;}
+      .history-title{gap:8px;align-items:flex-start;}
+      .history-search{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+      .history-search input{grid-column:1/-1;width:100%;min-height:42px;font-size:16px;}
+      .history-search button{min-height:42px;}
+      .history-item button.history-toggle,.history-item button.history-copy,.history-item button.history-rename{min-height:36px;}
+      .panel-label{flex-wrap:wrap;}
+      .result-actions{flex:1 0 100%;justify-content:flex-start;margin-left:0;}
+      textarea{min-height:220px;font-size:16px;}
+      .auth-overlay{min-height:100vh;min-height:100svh;padding:16px;}
+      .auth-card{padding:28px 20px;}
+      .auth-input{min-height:46px;font-size:16px;}
+    }
+    @media (max-width:360px){
+      .wrap{padding-left:max(12px, env(safe-area-inset-left));padding-right:max(12px, env(safe-area-inset-right));}
+      .stage{padding:12px;}
+      .step{font-size:12px;}
+      .lang-btn-card{font-size:13px;}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}
+    }
 
-    /* Rating & Feedback Component Style */
-    .rating-box {
-      margin-top: 14px;
-      padding: 14px 16px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .rating-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .stars-wrapper {
-      display: flex;
-      gap: 6px;
-      font-size: 24px;
-      cursor: pointer;
-    }
-    .star {
-      color: #D1C9B8;
-      transition: color 0.15s, transform 0.1s;
-      user-select: none;
-    }
-    .star:hover, .star.active {
-      color: #E67E22;
-    }
-    .rating-score-display {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--wax);
-      margin-left: auto;
-    }
   </style>
 </head>
 <body>
@@ -401,17 +526,16 @@
   <!-- หน้าเข้าสู่ระบบ (Auth Screen) -->
   <div class="auth-overlay" id="authScreen">
     <div class="auth-card">
-      <div class="eyebrow">ระบบถอดความและแปลภาษาระดับสูง</div>
       <h1 style="font-size: 36px; margin-bottom: 8px;">laimue</h1>
       <div class="h1-rule" style="margin: 0 auto 20px;"></div>
       
-      <p style="font-size: 14px; color: var(--ink-soft); margin-bottom: 0;">
+      <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 0;">
         เข้าสู่ระบบด้วย <b>Gemini API Key</b> ของคุณเพื่อเริ่มใช้งาน
       </p>
 
       <form id="authForm" onsubmit="event.preventDefault(); handleLogin();">
         <div class="input-group">
-          <input type="text" id="loginUsername" class="auth-input" placeholder="ตั้งชื่อผู้ใช้งาน..." required maxlength="60" autocomplete="username">
+          <input type="text" id="loginUsername" class="auth-input" placeholder="ชื่อผู้ใช้งานภาษาอังกฤษ 1-30 ตัวอักษร" required maxlength="30" pattern="[A-Za-z]{1,30}" title="กรุณาใช้ตัวอักษรภาษาอังกฤษ 1-30 ตัวอักษร" autocomplete="username">
         </div>
         <div class="input-group">
           <input type="password" id="loginApiKey" class="auth-input" placeholder="วาง Gemini API Key ที่นี่..." required autocomplete="off">
@@ -420,7 +544,7 @@
         
         <div style="display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 16px; text-align: left;">
           <input type="checkbox" id="rememberKey" style="accent-color: var(--wax); width: 15px; height: 15px; cursor: pointer;">
-          <label for="rememberKey" style="font-size: 13px; color: var(--ink-soft); cursor: pointer;">จดจำ API Key ในเบราว์เซอร์นี้</label>
+          <label for="rememberKey" style="font-size: 14px; color: var(--ink-soft); cursor: pointer;">จดจำ API Key ในเบราว์เซอร์นี้</label>
         </div>
 
         <button type="submit" id="btnLoginSubmit" class="primary" style="width: 100%; padding: 12px;">เข้าสู่ระบบใช้งาน</button>
@@ -428,7 +552,7 @@
 
       <div class="auth-error" id="authError">กรุณากรอก API Key ให้ถูกต้อง</div>
 
-      <p class="hint" style="margin-top: 20px; font-size: 12.5px;">
+      <p class="hint" style="margin-top: 20px; font-size: 13px;">
         ยังไม่มีคีย์? รับคีย์ฟรีได้ที่ <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a>
       </p>
     </div>
@@ -439,9 +563,8 @@
     <header>
       <div class="user-header-bar">
         <span class="key-badge" id="keyBadgeDisplay">🔑 API Key: ••••••••••••</span>
-        <button type="button" onclick="handleLogout()" style="padding: 4px 10px; font-size: 12px;">ออกจากระบบ</button>
+        <button type="button" onclick="handleLogout()" style="padding: 4px 10px; font-size: 13px;">ออกจากระบบ</button>
       </div>
-      <div class="eyebrow">ระบบถอดความและแปลภาษาระดับสูง</div>
       <h1>laimue</h1>
       <div class="h1-rule"></div>
     </header>
@@ -463,10 +586,6 @@
           <span class="lang-btn-card">🇹🇭 ภาษาไทย (Thai)</span>
         </label>
       </div>
-
-      <p class="hint" id="thaiHint" style="display:none;margin:-4px 0 16px;text-align:center;">
-        ⓘ โหมดภาษาไทย: AI จะวิเคราะห์สระ วรรณยุกต์ และบริบทเพื่อถอดความให้อย่างแม่นยำ
-      </p>
 
       <div class="drop" id="drop" tabindex="0" role="button" aria-label="อัปโหลดภาพ">
         <div class="drop-icon">✎</div>
@@ -498,7 +617,7 @@
         <div class="progress-bar">
           <div class="progress-fill" id="progressFill"></div>
         </div>
-        <div id="techDetail" style="display:none;margin-top:8px;font-size:11.5px;color:#8A8577;word-break:break-word;"></div>
+        <div id="techDetail" style="display:none;margin-top:8px;font-size:12px;color:#8A8577;word-break:break-word;"></div>
       </div>
 
       <div class="result" id="result">
@@ -506,38 +625,23 @@
           <div class="panel-label">
             <span class="flag">✎</span>
             <span id="ocrLabel">ข้อความที่อ่านได้ (แก้ไขได้)</span>
-            <button type="button" class="copy-btn" id="btnCopy">คัดลอก</button>
+            <div class="result-actions">
+              <span class="result-word-count" id="resultWordCount" aria-live="polite">จำนวนคำ: 0 คำ</span>
+              <button type="button" class="copy-btn" id="btnCopy">คัดลอก</button>
+            </div>
           </div>
           <textarea id="ocrText" placeholder="ข้อความที่อ่านได้จากลายมือจะแสดงที่นี่…"></textarea>
           <div class="correction-note" id="correctionNote"></div>
-
-          <!-- ระบบประเมินความแม่นยำ (Feedback Rating System) -->
-          <div class="rating-box" id="ratingBox">
-            <div class="rating-header">
-              <span>⭐ ให้คะแนนความแม่นยำในการถอดลายมือ:</span>
-              <span class="rating-score-display" id="ratingScoreText">ยังไม่ได้ประเมิน</span>
-            </div>
-            <div style="display:flex; align-items:center; gap: 12px; flex-wrap: wrap;">
-              <div class="stars-wrapper" id="starsWrapper">
-                <span class="star" data-rating="1" title="20% - ปรับปรุง">★</span>
-                <span class="star" data-rating="2" title="40% - พอใช้">★</span>
-                <span class="star" data-rating="3" title="60% - ปานกลาง">★</span>
-                <span class="star" data-rating="4" title="80% - ดีมาก">★</span>
-                <span class="star" data-rating="5" title="100% - สมบูรณ์แบบ">★</span>
-              </div>
-              <button type="button" id="btnSubmitRating" style="padding: 6px 14px; font-size: 12.5px; margin-left: auto;">บันทึกคะแนน</button>
-            </div>
-          </div>
 
         </div>
       </div>
       <section class="history-box" id="historyBox" aria-label="ประวัติการถอดความ">
         <div class="history-title">
           <span>📜 ประวัติการถอดความของ <span id="historyUsername"></span></span>
-          <button type="button" id="btnClearHistory" style="padding: 2px 6px; font-size: 11px; background:none; border:none; color:var(--wax); cursor:pointer;">ล้างประวัติ</button>
+          <button type="button" id="btnClearHistory" style="padding: 2px 6px; font-size: 12px; color:#000; cursor:pointer;">ล้างประวัติ</button>
         </div>
         <form class="history-search" id="historySearchForm">
-          <input type="search" id="historySearch" placeholder="ค้นหาข้อความในประวัติ..." maxlength="200" aria-label="ค้นหาประวัติ">
+          <input type="search" id="historySearch" placeholder="ค้นหาชื่อหรือข้อความในประวัติ..." maxlength="200" aria-label="ค้นหาประวัติ">
           <button type="submit">ค้นหา</button>
           <button type="button" id="btnRefreshHistory">รีเฟรช</button>
         </form>
@@ -580,14 +684,13 @@
       progressPct: document.getElementById('progressPct'),
       progressText: document.getElementById('progressText'),
       result: document.getElementById('result'),
+      resultWordCount: document.getElementById('resultWordCount'),
       ocrText: document.getElementById('ocrText'),
       step1: document.getElementById('step1'),
       step2: document.getElementById('step2'),
       btnCopy: document.getElementById('btnCopy'),
       correctionNote: document.getElementById('correctionNote'),
       techDetail: document.getElementById('techDetail'),
-      thaiHint: document.getElementById('thaiHint'),
-      langOptions: document.querySelectorAll('input[name="ocrLang"]'),
       historyBox: document.getElementById('historyBox'),
       historyList: document.getElementById('historyList'),
       historyUsername: document.getElementById('historyUsername'),
@@ -598,11 +701,7 @@
       btnClearHistory: document.getElementById('btnClearHistory'),
       btnRefreshHistory: document.getElementById('btnRefreshHistory'),
       btnHistoryPrevious: document.getElementById('btnHistoryPrevious'),
-      btnHistoryNext: document.getElementById('btnHistoryNext'),
-
-      starsWrapper: document.getElementById('starsWrapper'),
-      ratingScoreText: document.getElementById('ratingScoreText'),
-      btnSubmitRating: document.getElementById('btnSubmitRating')
+      btnHistoryNext: document.getElementById('btnHistoryNext')
     };
 
     const GEMINI_CONFIG = {
@@ -616,10 +715,86 @@
     let currentFile = null;
     let currentPreviewUrl = null;
     let processGeneration = 0;
-    let currentSelectedRating = 0;
     let historyOffset = 0;
     let historyRequestId = 0;
     const HISTORY_PAGE_SIZE = 20;
+
+    // GitHub Pages แสดงได้เฉพาะหน้าเว็บ ไม่มี server.js และ MySQL
+    // เมื่อเปิดจาก GitHub Pages จึงเก็บผู้ใช้และประวัติไว้ในเบราว์เซอร์แทน
+    // เมื่อเปิดผ่าน server.js ยังใช้ MySQL ตามเดิม
+    const BROWSER_STORAGE_MODE = location.hostname.endsWith('.github.io') || location.protocol === 'file:';
+    const BROWSER_DB_KEY = 'laimue_browser_db';
+
+    function readBrowserDb() {
+      const saved = localStorage.getItem(BROWSER_DB_KEY);
+      return saved ? JSON.parse(saved) : { nextUserId: 1, nextRecordId: 1, users: [], records: [] };
+    }
+
+    function browserApi(path, options = {}) {
+      const url = new URL(path, 'http://browser.local');
+      const method = options.method || 'GET';
+      const body = options.body ? JSON.parse(options.body) : {};
+      const db = readBrowserDb();
+      const save = () => localStorage.setItem(BROWSER_DB_KEY, JSON.stringify(db));
+
+      if (url.pathname === '/api/login') {
+        let user = db.users.find(item => item.username.toLowerCase() === body.username.toLowerCase());
+        if (!user) {
+          user = { id: db.nextUserId++, username: body.username };
+          db.users.push(user);
+          save();
+        }
+        return { success: true, user };
+      }
+
+      const userId = Number(body.user_id || url.searchParams.get('user_id'));
+      if (method === 'POST') {
+        const record = {
+          id: db.nextRecordId++,
+          user_id: userId,
+          title: null,
+          recognized_text: body.text.trim(),
+          created_at: new Date().toISOString()
+        };
+        db.records.push(record);
+        save();
+        return { success: true, record };
+      }
+      if (method === 'PATCH') {
+        const recordId = Number(url.pathname.split('/').pop());
+        const record = db.records.find(item => item.id === recordId && item.user_id === userId);
+        if (!record) throw new Error('ไม่พบประวัติของผู้ใช้นี้');
+        record.title = body.title.trim() || null;
+        save();
+        return { success: true, record };
+      }
+      if (method === 'DELETE') {
+        const before = db.records.length;
+        db.records = db.records.filter(item => item.user_id !== userId);
+        save();
+        return { success: true, deleted: before - db.records.length };
+      }
+
+      const query = (url.searchParams.get('q') || '').toLowerCase();
+      const limit = Number(url.searchParams.get('limit'));
+      const offset = Number(url.searchParams.get('offset'));
+      const found = db.records
+        .filter(item => item.user_id === userId &&
+          (!query || item.recognized_text.toLowerCase().includes(query) || (item.title || '').toLowerCase().includes(query)))
+        .sort((a, b) => b.id - a.id);
+      return { records: found.slice(offset, offset + limit), total: found.length, limit, offset };
+    }
+
+    async function apiFetch(path, options) {
+      if (!BROWSER_STORAGE_MODE) return fetch(path, options);
+      try {
+        return new Response(JSON.stringify(browserApi(path, options)), { status: 200 });
+      } catch (error) {
+        return new Response(JSON.stringify({
+          error: `ใช้ที่เก็บข้อมูลของเบราว์เซอร์ไม่สำเร็จ: ${error.message || String(error)}`
+        }), { status: 500 });
+      }
+    }
 
     if (DOM.togglePasswordBtn) {
       DOM.togglePasswordBtn.addEventListener('click', () => {
@@ -656,6 +831,10 @@
         showAuthError('กรุณาตั้งชื่อผู้ใช้งานก่อนเข้าใช้งาน');
         return;
       }
+      if (!/^[A-Za-z]{1,30}$/.test(username)) {
+        showAuthError('ชื่อผู้ใช้ต้องเป็นตัวอักษรภาษาอังกฤษ 1-30 ตัวอักษร');
+        return;
+      }
       if (!key) {
         showAuthError('กรุณากรอก API Key ก่อนเข้าใช้งาน');
         return;
@@ -667,14 +846,22 @@
 
       try {
         const testEndpoint = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`;
-        const response = await fetch(testEndpoint);
-        const data = await response.json();
+        let response;
+        let data;
+        try {
+          ({ response, data } = await fetchJsonWithTimeout(testEndpoint, {}, 15000));
+        } catch (error) {
+          if (error?.name === 'AbortError') {
+            throw new Error('หมดเวลาตรวจสอบ API Key กรุณาลองใหม่อีกครั้ง');
+          }
+          throw new Error(`ตรวจสอบ API Key ไม่สำเร็จ: ${error.message || String(error)}`);
+        }
 
         if (!response.ok) {
           throw new Error(data?.error?.message || 'API Key ไม่ถูกต้องหรือถูกปฏิเสธการเชื่อมต่อ');
         }
 
-        const loginResponse = await fetch('/api/login', {
+        const loginResponse = await apiFetch('/api/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ username })
@@ -697,7 +884,7 @@
           sessionStorage.removeItem('laimue_user_id');
           const storage = DOM.rememberKey.checked ? localStorage : sessionStorage;
           storage.setItem('laimue_gemini_key', key);
-          storage.setItem('laimue_username', username);
+          storage.setItem('laimue_username', activeUsername);
           storage.setItem('laimue_user_id', String(activeUserId));
         } catch (error) {
           storageError = error;
@@ -768,13 +955,6 @@
       if (DOM.progressFill) DOM.progressFill.style.width = `${percent}%`;
       if (DOM.progressPct) DOM.progressPct.textContent = `${percent}%`;
       if (DOM.progressText && text) DOM.progressText.textContent = text;
-    }
-
-    function updateThaiHint() {
-      const selectedLang = document.querySelector('input[name="ocrLang"]:checked');
-      if (DOM.thaiHint) {
-        DOM.thaiHint.style.display = (selectedLang && selectedLang.value === 'tha') ? 'block' : 'none';
-      }
     }
 
     function showStatusBadge(isThai, modelUsed) {
@@ -852,6 +1032,18 @@
       });
     }
 
+    async function fetchJsonWithTimeout(url, options, timeoutMs) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, { ...options, signal: controller.signal });
+        const data = await response.json();
+        return { response, data };
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
     async function callGeminiVision(file, isThai, apiKey) {
       updateProgress(35, 'กำลังประมวลผลรูปภาพผ่าน AI (Gemini)...');
       const base64Data = await getOptimizedBase64(file, 2048, 0.9);
@@ -867,14 +1059,10 @@
         updateProgress(50, `กำลังส่งข้อมูลไปยัง AI (${modelName})...`);
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
 
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 25000);
-
         try {
-          const response = await fetch(endpoint, {
+          const { response, data } = await fetchJsonWithTimeout(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            signal: controller.signal,
             body: JSON.stringify({
               contents: [{
                 parts: [
@@ -884,8 +1072,7 @@
               }],
               generationConfig: { maxOutputTokens: 2048 }
             })
-          });
-          const data = await response.json();
+          }, 25000);
 
           if (!response.ok) {
             const errorMessage = data?.error?.message || `HTTP ${response.status}`;
@@ -918,11 +1105,14 @@
         } catch (err) {
           if (err?.name === 'LeakedApiKeyError') throw err;
           if (err?.name === 'AbortError') {
-            throw new Error(`หมดเวลาเชื่อมต่อกับ ${modelName} (25 วินาที) กรุณาลองใหม่`);
+            lastError = new Error(`หมดเวลาเชื่อมต่อกับ ${modelName} (25 วินาที)`);
+            continue;
+          }
+          if (err?.name === 'TypeError') {
+            lastError = new Error(`เชื่อมต่อกับ ${modelName} ไม่สำเร็จ: ${err.message || 'กรุณาตรวจสอบเครือข่าย'}`);
+            continue;
           }
           throw err;
-        } finally {
-          clearTimeout(timeoutId);
         }
       }
 
@@ -956,10 +1146,10 @@
       if (DOM.correctionNote) DOM.correctionNote.classList.remove('show', 'fixed');
       if (DOM.techDetail) DOM.techDetail.style.display = 'none';
       if (DOM.ocrText) DOM.ocrText.value = '';
+      updateResultDisplay();
       if (DOM.fileInput) DOM.fileInput.value = '';
       if (DOM.cameraInput) DOM.cameraInput.value = '';
 
-      resetRatingUI();
       setStep(1);
     }
 
@@ -981,35 +1171,59 @@
       if (DOM.correctionNote) DOM.correctionNote.classList.remove('show', 'fixed');
       if (DOM.techDetail) DOM.techDetail.style.display = 'none';
       if (DOM.ocrText) DOM.ocrText.value = '';
+      updateResultDisplay();
       if (DOM.fileInput) DOM.fileInput.value = '';
       if (DOM.cameraInput) DOM.cameraInput.value = '';
 
-      resetRatingUI();
       setStep(1);
     }
 
-    function resetRatingUI() {
-      currentSelectedRating = 0;
-      if (DOM.ratingScoreText) DOM.ratingScoreText.textContent = 'ยังไม่ได้ประเมิน';
-      if (DOM.btnSubmitRating) {
-        DOM.btnSubmitRating.textContent = 'บันทึกคะแนน';
-        DOM.btnSubmitRating.disabled = false;
+    function countWords(text) {
+      const value = String(text || '').trim();
+      if (!value) return 0;
+
+      if (typeof Intl.Segmenter === 'function') {
+        const locale = /[\u0E00-\u0E7F]/.test(value) ? 'th' : 'en';
+        const segmenter = new Intl.Segmenter(locale, { granularity: 'word' });
+        let count = 0;
+        for (const segment of segmenter.segment(value)) {
+          if (segment.isWordLike) count++;
+        }
+        return count;
       }
-      const stars = DOM.starsWrapper ? DOM.starsWrapper.querySelectorAll('.star') : [];
-      stars.forEach(s => s.classList.remove('active'));
+
+      return value.split(/\s+/).length;
     }
 
-    function setRatingStars(rating) {
-      const stars = DOM.starsWrapper ? DOM.starsWrapper.querySelectorAll('.star') : [];
-      const scoreMap = { 1: '20% (ปรับปรุง)', 2: '40% (พอใช้)', 3: '60% (ปานกลาง)', 4: '80% (ดีมาก)', 5: '100% (สมบูรณ์แบบ)' };
-      stars.forEach((s, index) => {
-        if (index < rating) {
-          s.classList.add('active');
-        } else {
-          s.classList.remove('active');
+    function firstWordsPreview(text, maxWords = 5) {
+      const value = String(text || '').trim();
+      if (!value) return '';
+
+      if (typeof Intl.Segmenter === 'function') {
+        const locale = /[\u0E00-\u0E7F]/.test(value) ? 'th' : 'en';
+        const segments = new Intl.Segmenter(locale, { granularity: 'word' }).segment(value);
+        let wordCount = 0;
+        let endIndex = 0;
+        for (const segment of segments) {
+          if (!segment.isWordLike) continue;
+          wordCount++;
+          if (wordCount > maxWords) {
+            return `${value.slice(0, endIndex).trimEnd()}…`;
+          }
+          endIndex = segment.index + segment.segment.length;
         }
-      });
-      if (DOM.ratingScoreText) DOM.ratingScoreText.textContent = scoreMap[rating] || 'ยังไม่ได้ประเมิน';
+        return value;
+      }
+
+      const words = value.split(/\s+/);
+      return words.length > maxWords ? `${words.slice(0, maxWords).join(' ')}…` : value;
+    }
+
+    function updateResultDisplay() {
+      const text = DOM.ocrText ? DOM.ocrText.value : '';
+      if (DOM.resultWordCount) {
+        DOM.resultWordCount.textContent = `จำนวนคำ: ${countWords(text).toLocaleString('th-TH')} คำ`;
+      }
     }
 
     async function readApiResponse(response) {
@@ -1021,6 +1235,27 @@
       }
       if (!response.ok) throw new Error(data?.error || `คำขอล้มเหลว (HTTP ${response.status})`);
       return data;
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const copyInput = document.createElement('textarea');
+      copyInput.value = text;
+      copyInput.style.position = 'fixed';
+      copyInput.style.opacity = '0';
+      document.body.appendChild(copyInput);
+      try {
+        copyInput.select();
+        if (!document.execCommand('copy')) {
+          throw new Error('เบราว์เซอร์ไม่อนุญาตให้คัดลอกข้อความ');
+        }
+      } finally {
+        copyInput.remove();
+      }
     }
 
     async function loadHistory() {
@@ -1036,7 +1271,7 @@
       });
 
       try {
-        const response = await fetch(`/api/history?${params}`);
+        const response = await apiFetch(`/api/history?${params}`);
         const data = await readApiResponse(response);
         if (requestId !== historyRequestId) return;
         const records = Array.isArray(data.records) ? data.records : [];
@@ -1047,15 +1282,66 @@
           const selectButton = document.createElement('button');
           selectButton.type = 'button';
           selectButton.className = 'history-preview';
-          selectButton.dataset.text = record.recognized_text || '';
-          selectButton.textContent = record.recognized_text || '';
-          selectButton.title = 'คลิกเพื่อดูข้อความฉบับเต็ม';
+          const text = record.recognized_text || '';
+          const title = typeof record.title === 'string' ? record.title.trim() : '';
+          const previewText = title || firstWordsPreview(text);
+          selectButton.dataset.text = text;
+          selectButton.dataset.previewText = previewText;
+          selectButton.classList.toggle('has-title', Boolean(title));
+          selectButton.textContent = previewText || '(ไม่มีข้อความ)';
           item.appendChild(selectButton);
+
+          const renameEditor = document.createElement('form');
+          renameEditor.className = 'history-rename-editor';
+          renameEditor.hidden = true;
+          renameEditor.dataset.recordId = String(record.id);
+          const titleInput = document.createElement('input');
+          titleInput.type = 'text';
+          titleInput.maxLength = 100;
+          titleInput.value = title;
+          titleInput.placeholder = 'ตั้งชื่อประวัติ';
+          titleInput.setAttribute('aria-label', 'ชื่อประวัติ');
+          renameEditor.appendChild(titleInput);
+          const saveTitleButton = document.createElement('button');
+          saveTitleButton.type = 'submit';
+          saveTitleButton.textContent = 'บันทึก';
+          renameEditor.appendChild(saveTitleButton);
+          const cancelTitleButton = document.createElement('button');
+          cancelTitleButton.type = 'button';
+          cancelTitleButton.className = 'history-cancel-rename';
+          cancelTitleButton.textContent = 'ยกเลิก';
+          renameEditor.appendChild(cancelTitleButton);
+          item.appendChild(renameEditor);
+
+          const actions = document.createElement('div');
+          actions.className = 'history-actions';
+
+          const expandButton = document.createElement('button');
+          expandButton.type = 'button';
+          expandButton.className = 'history-toggle';
+          expandButton.textContent = 'ดูข้อความเต็ม';
+          expandButton.setAttribute('aria-expanded', 'false');
+          actions.appendChild(expandButton);
+
+          const renameButton = document.createElement('button');
+          renameButton.type = 'button';
+          renameButton.className = 'history-rename';
+          renameButton.textContent = title ? 'แก้ชื่อ' : 'ตั้งชื่อ';
+          actions.appendChild(renameButton);
+
+          const copyButton = document.createElement('button');
+          copyButton.type = 'button';
+          copyButton.className = 'history-copy';
+          copyButton.dataset.text = text;
+          copyButton.textContent = 'คัดลอก';
+          copyButton.disabled = !text;
+          actions.appendChild(copyButton);
+          item.appendChild(actions);
 
           const meta = document.createElement('div');
           meta.className = 'history-meta';
           const createdAt = record.created_at ? new Date(record.created_at) : null;
-          meta.textContent = `#${record.id} · ${createdAt && !Number.isNaN(createdAt.getTime())
+          meta.textContent = `${countWords(text).toLocaleString('th-TH')} คำ · ${createdAt && !Number.isNaN(createdAt.getTime())
             ? createdAt.toLocaleString('th-TH')
             : 'ไม่ทราบวันที่'}`;
           item.appendChild(meta);
@@ -1081,7 +1367,7 @@
 
     async function saveHistoryToDatabase(text) {
       if (!activeUserId) throw new Error('ไม่พบข้อมูลผู้ใช้ กรุณาออกจากระบบแล้วเข้าสู่ระบบใหม่');
-      const response = await fetch('/api/history', {
+      const response = await apiFetch('/api/history', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user_id: activeUserId, text })
@@ -1089,15 +1375,19 @@
       const data = await readApiResponse(response);
       historyOffset = 0;
       await loadHistory();
-      DOM.historyStatus.textContent = 'บันทึกประวัติลงฐานข้อมูลแล้ว';
+      DOM.historyStatus.textContent = BROWSER_STORAGE_MODE
+        ? 'บันทึกประวัติในเบราว์เซอร์นี้แล้ว'
+        : 'บันทึกประวัติลงฐานข้อมูลแล้ว';
       return data.record;
     }
 
     async function clearHistory() {
-      if (!activeUserId || !confirm('ต้องการลบประวัติทั้งหมดของผู้ใช้นี้จากฐานข้อมูลหรือไม่?')) return;
+      if (!activeUserId || !confirm(BROWSER_STORAGE_MODE
+        ? 'ต้องการลบประวัติทั้งหมดของผู้ใช้นี้จากเบราว์เซอร์นี้หรือไม่?'
+        : 'ต้องการลบประวัติทั้งหมดของผู้ใช้นี้จากฐานข้อมูลหรือไม่?')) return;
       DOM.historyStatus.textContent = 'กำลังลบประวัติ...';
       try {
-        const response = await fetch(`/api/history?user_id=${encodeURIComponent(activeUserId)}`, {
+        const response = await apiFetch(`/api/history?user_id=${encodeURIComponent(activeUserId)}`, {
           method: 'DELETE'
         });
         const data = await readApiResponse(response);
@@ -1111,6 +1401,7 @@
 
     function selectHistoryItem(button) {
       if (DOM.ocrText) DOM.ocrText.value = button.dataset.text || '';
+      updateResultDisplay();
       if (DOM.result) DOM.result.classList.add('show');
       DOM.result.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -1121,23 +1412,71 @@
       if (eventsInitialized) return;
       eventsInitialized = true;
 
-      DOM.langOptions.forEach(el => el.addEventListener('change', updateThaiHint));
-      updateThaiHint();
-
-      if (DOM.starsWrapper) {
-        const stars = DOM.starsWrapper.querySelectorAll('.star');
-        stars.forEach(star => {
-          star.addEventListener('click', () => {
-            currentSelectedRating = parseInt(star.getAttribute('data-rating'), 10);
-            setRatingStars(currentSelectedRating);
-          });
-        });
-      }
+      if (DOM.ocrText) DOM.ocrText.addEventListener('input', updateResultDisplay);
 
       if (DOM.historyList) {
-        DOM.historyList.addEventListener('click', event => {
+        DOM.historyList.addEventListener('submit', async event => {
+          const editor = event.target.closest('.history-rename-editor');
+          if (!editor) return;
+          event.preventDefault();
+          const titleInput = editor.querySelector('input');
+          const title = titleInput.value;
+          try {
+            const response = await apiFetch(`/api/history/${encodeURIComponent(editor.dataset.recordId)}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ user_id: activeUserId, title })
+            });
+            await readApiResponse(response);
+            await loadHistory();
+            DOM.historyStatus.textContent = title.trim()
+              ? 'บันทึกชื่อประวัติแล้ว'
+              : 'ลบชื่อแล้ว จะแสดง 5 คำแรกแทน';
+          } catch (error) {
+            DOM.historyStatus.textContent = `ตั้งชื่อประวัติไม่สำเร็จ: ${error.message || String(error)}`;
+          }
+        });
+
+        DOM.historyList.addEventListener('click', async event => {
           const historyButton = event.target.closest('.history-item button');
-          if (historyButton) selectHistoryItem(historyButton);
+          if (!historyButton) return;
+          if (historyButton.classList.contains('history-toggle')) {
+            const preview = historyButton.closest('.history-item').querySelector('.history-preview');
+            const expanded = preview.classList.toggle('expanded');
+            preview.textContent = expanded ? preview.dataset.text : preview.dataset.previewText;
+            historyButton.textContent = expanded ? 'ย่อข้อความ' : 'ดูข้อความเต็ม';
+            historyButton.setAttribute('aria-expanded', String(expanded));
+            return;
+          }
+          if (historyButton.classList.contains('history-rename')) {
+            const item = historyButton.closest('.history-item');
+            const editor = item.querySelector('.history-rename-editor');
+            editor.hidden = false;
+            editor.querySelector('input').focus();
+            return;
+          }
+          if (historyButton.classList.contains('history-cancel-rename')) {
+            historyButton.closest('.history-rename-editor').hidden = true;
+            return;
+          }
+          if (historyButton.classList.contains('history-copy')) {
+            const text = historyButton.dataset.text || '';
+            if (!text) return;
+            try {
+              await copyTextToClipboard(text);
+              historyButton.textContent = 'คัดลอกแล้ว';
+              historyButton.classList.add('copied');
+            } catch (error) {
+              historyButton.textContent = 'คัดลอกไม่สำเร็จ';
+            }
+            setTimeout(() => {
+              if (!historyButton.isConnected) return;
+              historyButton.textContent = 'คัดลอก';
+              historyButton.classList.remove('copied');
+            }, 1800);
+            return;
+          }
+          if (historyButton.classList.contains('history-preview')) selectHistoryItem(historyButton);
         });
       }
 
@@ -1179,18 +1518,6 @@
         });
       }
 
-      if (DOM.btnSubmitRating) {
-        DOM.btnSubmitRating.addEventListener('click', () => {
-          if (!currentSelectedRating) {
-            alert('กรุณาคลิกเลือกดาวเพื่อประเมินคะแนนก่อนครับ');
-            return;
-          }
-          sessionStorage.setItem('laimue_last_rating', currentSelectedRating);
-          DOM.btnSubmitRating.textContent = 'บันทึกแล้ว ✓';
-          DOM.btnSubmitRating.disabled = true;
-        });
-      }
-
       if (DOM.drop) {
         DOM.drop.addEventListener('click', () => DOM.fileInput && DOM.fileInput.click());
         DOM.drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') DOM.fileInput && DOM.fileInput.click(); });
@@ -1218,19 +1545,7 @@
           const text = DOM.ocrText ? DOM.ocrText.value.trim() : '';
           if (!text) return;
           try {
-            if (navigator.clipboard?.writeText) {
-              await navigator.clipboard.writeText(text);
-            } else {
-              const copyInput = document.createElement('textarea');
-              copyInput.value = text;
-              copyInput.style.position = 'fixed';
-              copyInput.style.opacity = '0';
-              document.body.appendChild(copyInput);
-              copyInput.select();
-              const copied = document.execCommand('copy');
-              copyInput.remove();
-              if (!copied) throw new Error('เบราว์เซอร์ไม่อนุญาตให้คัดลอกข้อความ');
-            }
+            await copyTextToClipboard(text);
             DOM.btnCopy.textContent = 'คัดลอกแล้ว';
             DOM.btnCopy.classList.add('copied');
             setTimeout(() => {
@@ -1277,6 +1592,7 @@
             updateProgress(100, 'ประมวลผลเสร็จสิ้น!');
 
             if (DOM.ocrText) DOM.ocrText.value = finalizedText;
+            updateResultDisplay();
             showStatusBadge(isThai, resultData.model);
             if (DOM.result) DOM.result.classList.add('show');
             setStep(2);
